@@ -111,8 +111,9 @@ EW.playerUpdate = function (p, dt, S) {
   p._fHeld = fDown;
 
   // axe swing: Space or left click (when not placing a building)
-  const click = inp.takeClick();
-  const wantSwing = inp.down('Space') || (click && !S.building.mode);
+  // when the build menu is open the click must reach buildingUpdate, so do not consume it here
+  const click = EW.building.mode ? false : inp.takeClick();
+  const wantSwing = inp.down('Space') || (click && !EW.building.mode);
   if (wantSwing && p.swingCd <= 0) {
     p.swingCd = C.AXE_CD; p.swingT = 0.22;
     // aim at mouse when clicked, else facing

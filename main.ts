@@ -3,7 +3,7 @@
 // Deterministic: two runs write byte-identical output (sorted file order inside
 // buildDossier, no timestamps anywhere in the output). The output directory is
 // created only when it is missing and is never deleted, nor is its parent.
-import { cpSync, existsSync, mkdirSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildDossier } from './vendor/makefun-game.ts';
 
@@ -14,9 +14,11 @@ if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true });
 cpSync(join(root, 'game'), join(outDir, 'game'), { recursive: true });
 cpSync(join(root, 'screenshots'), join(outDir, 'screenshots'), { recursive: true });
 
-await buildDossier(outDir, {
+// buildDossier RETURNS the dossier bytes — it does not write the file itself,
+// so write them to /output/dossier.json here.
+writeFileSync(join(outDir, 'dossier.json'), buildDossier(outDir, {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
   game_max_files: 993,
   game_max_bytes: 50331648,
-});
+}));

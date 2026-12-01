@@ -33,11 +33,11 @@ EW.applyShot = function (S, name) {
     tree.shake = 1;
     EW.burst(S, tree.x, tree.y - 20, 8, '#c98f4e', 'chip');
     S.pickups.push({ x: tree.x + 60, y: tree.y + 30, vx: 0, vy: 0, kind: 'wood', t: 0 });
-    S.wolves.push({ x: 320, y: 300, hp: 2, state: 'lurk', t: 4, atkCd: 0, pushT: 0, seed: 2 });
+    S.wolves.push({ x: 420, y: 480, hp: 2, state: 'lurk', t: 4, atkCd: 0, pushT: 0, seed: 2 });
     S.stats.drivenOff = 1;
   } else if (name === 'night') {
     S.day = 3; S.dayTime = 0.82 * C.DAY_LEN;
-    p.x = 1060; p.y = 900; p.face = -Math.PI / 2;
+    p.x = 1060; p.y = 900; p.face = Math.PI / 2;
     p.hp = 60; p.hunger = 52; p.warm = 34;
     p.inv = { wood: 4, stone: 2, berry: 2, flint: 1, torch: 1 };
     p.swingT = 0.12; p.swingCd = 0.3;
@@ -45,10 +45,10 @@ EW.applyShot = function (S, name) {
     S.buildings.push({ type: 'wall', x: 980, y: 830, hp: 3 });
     S.buildings.push({ type: 'wall', x: 1044, y: 820, hp: 3 });
     S.buildings.push({ type: 'wall', x: 1108, y: 830, hp: 2 });
-    S.wolves.push({ x: 990, y: 780, hp: 2, state: 'rush', t: 0, atkCd: 0, pushT: 0, seed: 1 });
-    S.wolves.push({ x: 1060, y: 760, hp: 1, state: 'rush', t: 0, atkCd: 0, pushT: 0, seed: 3 });
-    S.wolves.push({ x: 1140, y: 790, hp: 2, state: 'rush', t: 0, atkCd: 0, pushT: 0, seed: 5 });
-    EW.addFloat(S, 1060, 730, '-1', '#ffd76a');
+    S.wolves.push({ x: 980, y: 1010, hp: 2, state: 'rush', t: 0, atkCd: 0, pushT: 0, seed: 1 });
+    S.wolves.push({ x: 1060, y: 1030, hp: 1, state: 'rush', t: 0, atkCd: 0, pushT: 0, seed: 3 });
+    S.wolves.push({ x: 1140, y: 1010, hp: 2, state: 'rush', t: 0, atkCd: 0, pushT: 0, seed: 5 });
+    EW.addFloat(S, 1060, 990, '-1', '#ffd76a');
     S.stats.drivenOff = 6;
   } else if (name === 'dawn') {
     S.day = 6; S.dayTime = 0.97 * C.DAY_LEN;
@@ -59,6 +59,7 @@ EW.applyShot = function (S, name) {
     S.buildings.push({ type: 'wall', x: 980, y: 830, hp: 3 });
     S.buildings.push({ type: 'shelter', x: 1220, y: 880, hp: 0 });
     S.stats.drivenOff = 14;
+    S.stats.built = 3;
     S.mode = 'win';
   }
   EW.updateCamera(S);
